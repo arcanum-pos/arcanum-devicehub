@@ -25,6 +25,11 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    groups:
+      # init and analyze must run the same version, or CodeQL stops with a
+      # configuration error: one PR for both.
+      codeql:
+        patterns: ['github/codeql-action*']
   # The base images, pinned by digest in the Dockerfile.
   - package-ecosystem: docker
     directory: /
